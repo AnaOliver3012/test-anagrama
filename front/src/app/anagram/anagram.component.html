@@ -1,0 +1,19 @@
+
+<div class="anagram-container">
+	<h2>Gerador de Anagramas</h2>
+	<form (ngSubmit)="onSubmit()" #anagramForm="ngForm">
+		<label for="input">Digite as letras:</label>
+		<input id="input" name="input" [(ngModel)]="input" required pattern="[a-zA-Z]+" maxlength="10" />
+		<button type="submit" [disabled]="loading">Gerar</button>
+	</form>
+
+	<div *ngIf="error" class="error">{{ error }}</div>
+	<div *ngIf="loading">Carregando...</div>
+
+	<div *ngIf="anagrams.length">
+		<h3>Anagramas encontrados:</h3>
+		<ul>
+			<li *ngFor="let ana of anagrams">{{ ana }}</li>
+		</ul>
+	</div>
+</div>
