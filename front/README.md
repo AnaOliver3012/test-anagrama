@@ -1,27 +1,64 @@
-# AnagramaFront
+# Gerador de Anagramas
+![alt text](image.png)
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.2.13.
+## Visão Geral
 
-## Development server
+Este projeto é uma aplicação full stack para geração de anagramas, composta por um back-end em Java (Spring Boot) e um front-end em Angular. O usuário informa letras (a, b ou c) e recebe todos os anagramas possíveis.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Tecnologias Utilizadas
 
-## Code scaffolding
+- **Back-end:** Java, Spring Boot
+- **Front-end:** Angular
+- **Comunicação:** REST API
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Como Executar
 
-## Build
+### Back-end
+1. Acesse a pasta `server/anagrama`.
+2. Execute o comando:
+	```bash
+	./mvnw spring-boot:run
+	```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### Front-end
+1. Acesse a pasta `front`.
+2. Instale as dependências:
+	```bash
+	npm install
+	```
+3. Inicie o servidor Angular:
+	```bash
+	 npx ng serve --proxy-config proxy.conf.json
+	```
+4. Acesse ` http://localhost:57191/` no navegador.
 
-## Running unit tests
+## Estrutura do Projeto
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- `server/anagrama`: Código do back-end (Java/Spring Boot)
+- `front`: Código do front-end (Angular)
 
-## Running end-to-end tests
+## Exemplo de Uso
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+1. Digite letras (apenas a, b ou c) no campo do formulário.
+2. Clique em "Gerar".
+3. Veja a lista de anagramas possíveis.
 
-## Further help
+![Exemplo de tela](./src/assets/anagrama-print.png)
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+> Substitua o arquivo `src/assets/anagrama-print.png` por um print real da tela do front-end.
+
+## Detalhes Técnicos
+
+### Back-end
+- O endpoint `/api/v1/anagrams?input=abc` retorna todos os anagramas possíveis da palavra informada.
+- Validações: aceita apenas letras a, b ou c.
+- Arquitetura em camadas (Controller, Service, Repository, Domain).
+
+### Front-end
+- Formulário para entrada de letras.
+- Exibe erros de validação e loading.
+- Consome a API REST do back-end.
+
+---
+
+Desenvolvido por Renan.

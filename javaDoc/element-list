@@ -1,0 +1,7 @@
+com.test.abc
+com.test.abc.application.advice
+com.test.abc.application.controller
+com.test.abc.domain.model
+com.test.abc.domain.port
+com.test.abc.domain.repository
+com.test.abc.domain.service
